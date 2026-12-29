@@ -4,6 +4,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { Instagram, Facebook, CheckCircle, AlertCircle } from "lucide-react";
 import { format } from "date-fns";
+import { useLang } from "../i18n/lang";
 
 const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -17,19 +18,58 @@ function TikTokIcon({ size = 20 }) {
   );
 }
 
-const nivoOptions = [
-  { value: "", label: "Izaberi nivo..." },
-  { value: "Početnik", label: "Početnik" },
-  { value: "Srednji nivo", label: "Srednji nivo" },
-  { value: "Napredni", label: "Napredni" },
-];
+// Values are what arrives in the booking email, so they stay in Serbian in both languages.
+const nivoValues = ["", "Početnik", "Srednji nivo", "Napredni"];
+const lokacijaValues = ["", "Beograd", "Novi Sad", "Online"];
 
-const lokacijaOptions = [
-  { value: "", label: "Izaberi lokaciju..." },
-  { value: "Beograd", label: "Beograd" },
-  { value: "Novi Sad", label: "Novi Sad" },
-  { value: "Online", label: "Online" },
-];
+const text = {
+  sr: {
+    title: "Zakaži Čas",
+    intro: "Zakaži individualni čas ili grupni trening bilijara u Beogradu. Časovi bilijara za sve nivoe - od početnika do naprednih igrača.",
+    sentTitle: "Zahtev je poslat!",
+    sentText: "Kontaktiraćemo vas u najkraćem mogućem roku.",
+    again: "Pošaljite novi zahtev",
+    name: "Ime i prezime",
+    contact: "Email ili telefon",
+    level: "Nivo znanja",
+    levels: ["Izaberi nivo...", "Početnik", "Srednji nivo", "Napredni"],
+    location: "Lokacija",
+    locations: ["Izaberi lokaciju...", "Beograd", "Novi Sad", "Online"],
+    date: "Željeni datum i sat",
+    datePlaceholder: "Izaberite datum i vreme...",
+    message: "Dodatna poruka (opciono)",
+    errName: "Unesite ime i prezime.",
+    errContact: "Unesite email ili telefon.",
+    errDate: "Izaberite datum i vreme.",
+    errSend: "Greška pri slanju. Pokušajte ponovo ili nas kontaktirajte direktno.",
+    sending: "Slanje...",
+    send: "Pošaljite Zahtev",
+    follow: "Pratite nas",
+  },
+  en: {
+    title: "Book a Lesson",
+    intro: "Book a private lesson or a group pool training session in Belgrade. Pool lessons for all levels, from beginners to advanced players.",
+    sentTitle: "Request sent!",
+    sentText: "We'll get back to you as soon as possible.",
+    again: "Send another request",
+    name: "Full name",
+    contact: "Email or phone",
+    level: "Skill level",
+    levels: ["Choose a level...", "Beginner", "Intermediate", "Advanced"],
+    location: "Location",
+    locations: ["Choose a location...", "Belgrade", "Novi Sad", "Online"],
+    date: "Preferred date and time",
+    datePlaceholder: "Choose a date and time...",
+    message: "Additional message (optional)",
+    errName: "Please enter your full name.",
+    errContact: "Please enter your email or phone number.",
+    errDate: "Please choose a date and time.",
+    errSend: "Something went wrong. Please try again or contact us directly.",
+    sending: "Sending...",
+    send: "Send Request",
+    follow: "Follow us",
+  },
+};
 
 const initialForm = {
   ime: "",
@@ -42,6 +82,10 @@ const initialForm = {
 const initialErrors = { ime: "", kontakt: "", termin: "" };
 
 export default function BookingSection() {
+  const lang = useLang();
+  const t = text[lang];
+  const nivoOptions = nivoValues.map((value, i) => ({ value, label: t.levels[i] }));
+  const lokacijaOptions = lokacijaValues.map((value, i) => ({ value, label: t.locations[i] }));
   const [form, setForm]       = useState(initialForm);
   const [termin, setTermin]   = useState(null);
   const [status, setStatus]   = useState("idle");
@@ -54,9 +98,9 @@ export default function BookingSection() {
 
   const validate = () => {
     const newErrors = { ime: "", kontakt: "", termin: "" };
-    if (!form.ime.trim())     newErrors.ime     = "Unesite ime i prezime.";
-    if (!form.kontakt.trim()) newErrors.kontakt = "Unesite email ili telefon.";
-    if (!termin)              newErrors.termin  = "Izaberite datum i vreme.";
+    if (!form.ime.trim())     newErrors.ime     = t.errName;
+    if (!form.kontakt.trim()) newErrors.kontakt = t.errContact;
+    if (!termin)              newErrors.termin  = t.errDate;
     setErrors(newErrors);
     return !newErrors.ime && !newErrors.kontakt && !newErrors.termin;
   };
@@ -77,7 +121,8 @@ export default function BookingSection() {
           nivo:      form.nivo,
           lokacija:  form.lokacija,
           termin:    termin ? format(termin, "dd.MM.yyyy HH:mm") : "—",
-          poruka:    form.poruka,
+          // Marks requests from the English site, so the reply goes out in English.
+          poruka:    lang === "en" ? `[Zahtev sa engleske verzije sajta]\n${form.poruka}` : form.poruka,
         },
         EMAILJS_PUBLIC_KEY
       );
@@ -100,23 +145,23 @@ export default function BookingSection() {
       <div className="max-w-2xl mx-auto">
 
         <h2 className="text-3xl md:text-4xl font-bold text-green-400 text-center mb-3">
-          Zakaži Čas
+          {t.title}
         </h2>
         <p className="text-zinc-400 text-center text-base mb-10">
-          Zakaži individualni čas ili grupni trening bilijara u Beogradu. Časovi bilijara za sve nivoe - od početnika do naprednih igrača.
+          {t.intro}
         </p>
 
         <div className="bg-zinc-900/80 rounded-2xl border border-zinc-800 p-6 md:p-8">
           {status === "success" ? (
             <div className="flex flex-col items-center gap-4 py-16 text-center">
               <CheckCircle size={56} className="text-green-400" />
-              <p className="text-zinc-100 font-semibold text-xl">Zahtev je poslat!</p>
-              <p className="text-zinc-400">Kontaktiraćemo vas u najkraćem mogućem roku.</p>
+              <p className="text-zinc-100 font-semibold text-xl">{t.sentTitle}</p>
+              <p className="text-zinc-400">{t.sentText}</p>
               <button
                 onClick={() => setStatus("idle")}
                 className="mt-4 px-6 py-2.5 rounded-lg bg-green-500 hover:bg-green-400 text-black font-semibold text-sm transition-colors"
               >
-                Pošaljite novi zahtev
+                {t.again}
               </button>
             </div>
           ) : (
@@ -126,7 +171,7 @@ export default function BookingSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label className="block text-zinc-300 text-sm mb-1.5">
-                    Ime i prezime <span className="text-red-400">*</span>
+                    {t.name} <span className="text-red-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -143,7 +188,7 @@ export default function BookingSection() {
                 </div>
                 <div>
                   <label className="block text-zinc-300 text-sm mb-1.5">
-                    Email ili telefon <span className="text-red-400">*</span>
+                    {t.contact} <span className="text-red-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -163,7 +208,7 @@ export default function BookingSection() {
               {/* Row 2 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-zinc-300 text-sm mb-1.5">Nivo znanja</label>
+                  <label className="block text-zinc-300 text-sm mb-1.5">{t.level}</label>
                   <div className="relative">
                     <select
                       name="nivo"
@@ -179,7 +224,7 @@ export default function BookingSection() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-zinc-300 text-sm mb-1.5">Lokacija</label>
+                  <label className="block text-zinc-300 text-sm mb-1.5">{t.location}</label>
                   <div className="relative">
                     <select
                       name="lokacija"
@@ -199,7 +244,7 @@ export default function BookingSection() {
               {/* Date & Time picker */}
               <div className="mb-4">
                 <label className="block text-zinc-300 text-sm mb-1.5">
-                  Željeni datum i sat <span className="text-red-400">*</span>
+                  {t.date} <span className="text-red-400">*</span>
                 </label>
                 <DatePicker
                   selected={termin}
@@ -209,7 +254,7 @@ export default function BookingSection() {
                   timeIntervals={60}
                   dateFormat="dd.MM.yyyy HH:mm"
                   minDate={now}
-                  placeholderText="Izaberite datum i vreme..."
+                  placeholderText={t.datePlaceholder}
                   popperPlacement="bottom-start"
                   wrapperClassName="w-full"
                   className={inputClass(!!errors.termin)}
@@ -223,7 +268,7 @@ export default function BookingSection() {
 
               {/* Poruka */}
               <div className="mb-6">
-                <label className="block text-zinc-300 text-sm mb-1.5">Dodatna poruka (opciono)</label>
+                <label className="block text-zinc-300 text-sm mb-1.5">{t.message}</label>
                 <textarea
                   name="poruka"
                   value={form.poruka}
@@ -237,7 +282,7 @@ export default function BookingSection() {
               {status === "error" && (
                 <div className="flex items-center gap-2 text-red-400 text-sm mb-4">
                   <AlertCircle size={16} />
-                  <span>Greška pri slanju. Pokušajte ponovo ili nas kontaktirajte direktno.</span>
+                  <span>{t.errSend}</span>
                 </div>
               )}
 
@@ -247,14 +292,14 @@ export default function BookingSection() {
                 disabled={status === "sending"}
                 className="w-full py-3.5 rounded-lg bg-green-500 hover:bg-green-500 disabled:opacity-60 disabled:cursor-not-allowed text-black font-bold text-sm tracking-wide transition-colors"
               >
-                {status === "sending" ? "Slanje..." : "Pošaljite Zahtev"}
+                {status === "sending" ? t.sending : t.send}
               </button>
             </form>
           )}
 
           {/* Social */}
           <div className="mt-8 pt-6 border-t border-zinc-800">
-            <p className="text-zinc-300 text-sm font-medium text-center mb-4">Pratite nas</p>
+            <p className="text-zinc-300 text-sm font-medium text-center mb-4">{t.follow}</p>
             <div className="flex items-center justify-center gap-4">
               {[
                 { href: "https://www.instagram.com/skolabilijara_pecelj?igsh=MWpibnR2YTN4cHVvaA%3D%3D&utm_source=qr", icon: <Instagram size={20} />, label: "Instagram" },

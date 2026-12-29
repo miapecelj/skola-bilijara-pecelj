@@ -2,6 +2,7 @@ import Header from "../components/Header";
 import BookingSection from "../components/BookingSection";
 import ContactSection from "../components/ContactSection";
 import SiteFooter from "../components/SiteFooter";
+import { useLang } from "../i18n/lang";
 
 export function PageSection({ title, children }) {
   return (
@@ -23,9 +24,10 @@ export function TextLink({ href, children }) {
 }
 
 export default function PageLayout({ title, lead, children }) {
+  const lang = useLang();
   return (
     <div className="min-h-screen bg-zinc-900 text-zinc-100 flex flex-col overflow-x-hidden">
-      <Header base="/" />
+      <Header base={lang === "en" ? "/en" : "/"} />
       <main>
         <section className="pt-32 pb-14 px-4 bg-zinc-950">
           <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
@@ -35,7 +37,7 @@ export default function PageLayout({ title, lead, children }) {
               href="#booking"
               className="mt-2 px-8 py-3.5 rounded-xl bg-green-500 text-black font-bold text-base tracking-wide shadow-lg shadow-green-900/40 transition-all duration-200 hover:-translate-y-0.5 inline-block"
             >
-              Zakaži čas
+              {lang === "en" ? "Book a lesson" : "Zakaži čas"}
             </a>
           </div>
         </section>

@@ -1,13 +1,25 @@
+import { useLang } from "../i18n/lang";
+
 export default function ContactSection() {
+    const lang = useLang();
     return (
         <section id="contact" className="py-20 bg-zinc-900 border-t border-zinc-800 text-center">
-            <h2 className="text-4xl font-bold text-green-400 mb-6">Kontakt</h2>
+            <h2 className="text-4xl font-bold text-green-400 mb-6">{lang === "en" ? "Contact" : "Kontakt"}</h2>
 
-            <p className="max-w-2xl mx-auto text-zinc-400 mb-10 px-4">
-                Škola bilijara Pecelj stacionirana je u <span className="text-white">Beogradu</span>,
-                ali postoji mogućnost organizacije treninga i radionica i van Beograda.
-                Za sve informacije o časovima bilijara, cenama i dogovore, slobodno nas kontaktirajte direktno.
-            </p>
+            {lang === "en" ? (
+                <p className="max-w-2xl mx-auto text-zinc-400 mb-10 px-4">
+                    Pecelj Pool School is based in <span className="text-white">Belgrade</span>, but
+                    training sessions and workshops can also be organized outside Belgrade. For any
+                    information about pool lessons, prices or scheduling, feel free to contact us
+                    directly. <span className="text-white">Lessons are available in English.</span>
+                </p>
+            ) : (
+                <p className="max-w-2xl mx-auto text-zinc-400 mb-10 px-4">
+                    Škola bilijara Pecelj stacionirana je u <span className="text-white">Beogradu</span>,
+                    ali postoji mogućnost organizacije treninga i radionica i van Beograda.
+                    Za sve informacije o časovima bilijara, cenama i dogovore, slobodno nas kontaktirajte direktno.
+                </p>
+            )}
 
             <div className="space-y-3 text-zinc-300 mb-8">
                 <p>
