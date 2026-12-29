@@ -9,7 +9,7 @@ const dist = path.join(root, "dist");
 const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
 const SITE = "https://www.skolabilijarapecelj.com";
 
-const { routes, render } = await import(pathToFileURL(ssrEntry).href);
+const { routes, render, pagePairs } = await import(pathToFileURL(ssrEntry).href);
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 
 const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -21,18 +21,41 @@ function replaceOnce(html, pattern, replacement) {
   return html.replace(pattern, () => replacement);
 }
 
+const fullUrl = (p) => (p === "/" ? `${SITE}/` : `${SITE}${p}`);
+
 for (const route of routes) {
   let html = replaceOnce(template, '<div id="root"></div>', `<div id="root">${render(route)}</div>`);
 
+  // Tell search engines which pages are the same page in Serbian and English.
+  const pair = pagePairs.find((p) => p.includes(route.path));
+  if (pair) {
+    const [sr, en] = pair;
+    const alternates = [
+      `<link rel="alternate" hreflang="sr-Latn" href="${fullUrl(sr)}" />`,
+      `<link rel="alternate" hreflang="en" href="${fullUrl(en)}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${fullUrl(sr)}" />`,
+    ].join("\n    ");
+    html = replaceOnce(html, "</head>", `${alternates}\n  </head>`);
+  }
+
+  if (route.lang === "en") {
+    html = replaceOnce(html, '<html lang="sr-Latn">', '<html lang="en">');
+    html = replaceOnce(html, '<meta property="og:locale" content="sr_RS"', '<meta property="og:locale" content="en_US"');
+    html = replaceOnce(html, '<meta property="og:site_name" content="Škola bilijara Pecelj"', '<meta property="og:site_name" content="Pecelj Pool School"');
+    html = replaceOnce(html, '<meta property="og:image:alt" content="Logo Škole bilijara Pecelj"', '<meta property="og:image:alt" content="Pecelj Pool School logo"');
+  }
+
   if (route.path !== "/") {
-    const url = `${SITE}${route.path}`;
+    const url = fullUrl(route.path);
     const title = escapeAttr(route.title);
     const description = escapeAttr(route.description);
+    const shareDescription = escapeAttr(route.shareDescription ?? route.description);
     html = replaceOnce(html, /<title>.*?<\/title>/, `<title>${title}</title>`);
     html = replaceOnce(html, /<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`);
     html = replaceOnce(html, /<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`);
-    for (const attr of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
-      html = replaceOnce(html, new RegExp(`<meta ${attr} content="[^"]*"`), `<meta ${attr} content="${description}"`);
+    html = replaceOnce(html, /<meta name="description" content="[^"]*"/, `<meta name="description" content="${description}"`);
+    for (const attr of ['property="og:description"', 'name="twitter:description"']) {
+      html = replaceOnce(html, new RegExp(`<meta ${attr} content="[^"]*"`), `<meta ${attr} content="${shareDescription}"`);
     }
     for (const attr of ['property="og:title"', 'name="twitter:title"']) {
       html = replaceOnce(html, new RegExp(`<meta ${attr} content="[^"]*"`), `<meta ${attr} content="${title}"`);
@@ -43,8 +66,10 @@ for (const route of routes) {
     }
   }
 
-  // /casovi-bilijara-beograd -> casovi-bilijara-beograd.html, served without ".html" via cleanUrls in vercel.json
+  // /casovi-bilijara-beograd -> casovi-bilijara-beograd.html, /en/faq -> en/faq.html, /en -> en.html;
+  // served without ".html" via cleanUrls in vercel.json
   const file = route.path === "/" ? "index.html" : `${route.path.slice(1)}.html`;
+  fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
   fs.writeFileSync(path.join(dist, file), html);
   console.log(`prerendered ${route.path}`);
 }

@@ -1,4 +1,4 @@
-// Shared by the FAQ page and its FAQPage structured data.
+// Shared by the FAQ pages (Serbian and English) and their FAQPage structured data.
 export const faq = [
   {
     q: "Koliko košta čas bilijara?",
@@ -31,5 +31,40 @@ export const faq = [
   {
     q: "Kako da zakažem čas?",
     a: "Popunite formular na sajtu ili nas pozovite na +381 69 2454 527. Javićemo vam se da dogovorimo termin i mesto treninga.",
+  },
+];
+
+export const faqEn = [
+  {
+    q: "How much does a pool lesson cost?",
+    a: "The price depends on whether it's a private or group lesson and on the number of lessons. Call us at +381 69 2454 527 or send a message through the form and we'll give you an exact price.",
+  },
+  {
+    q: "Where does training take place?",
+    a: "The school is based in Belgrade. By arrangement, training sessions and workshops are also organized in Novi Sad and other cities.",
+  },
+  {
+    q: "Can I start if I've never played pool?",
+    a: "Yes. The lessons are also meant for complete beginners. The program is always adapted to your starting level and what you want to achieve.",
+  },
+  {
+    q: "Do I need my own cue?",
+    a: "You don't need your own cue for the first lessons. As you progress, the coach will help you choose a cue that suits you.",
+  },
+  {
+    q: "Are there group lessons?",
+    a: "Yes. Lessons are one-on-one or in small groups, and when there is enough interest, group courses at several levels are organized too.",
+  },
+  {
+    q: "How fast can I improve?",
+    a: "It depends on how often you train and on your goals. Some students play recreationally, while one student took second place at the regional state championship after less than a year of training.",
+  },
+  {
+    q: "Do you offer match analysis?",
+    a: "Yes. Send a recording of your game or match and get a detailed analysis with advice on what to improve.",
+  },
+  {
+    q: "How do I book a lesson?",
+    a: "Fill in the form on the website or call us at +381 69 2454 527. We'll get back to you to agree on the time and place.",
   },
 ];

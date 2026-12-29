@@ -1,18 +1,65 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import logoImg from "../images/logo.png";
+import { useLang, usePath, counterpart } from "../i18n/lang";
 
-const navLinks = [
-  { href: "#hero", label: "Početna" },
-  { href: "#about", label: "O nama" },
-  { href: "#program-rada", label: "Program rada" },
-  { href: "#polaznici", label: "Polaznici" },
-  { href: "#treninzi", label: "Treninzi" },
-  { href: "#contact", label: "Kontakt" },
-];
+const navHrefs = ["#hero", "#about", "#program-rada", "#polaznici", "#treninzi", "#contact"];
+
+const text = {
+  sr: {
+    school: "Škola bilijara Pecelj",
+    nav: ["Početna", "O nama", "Program rada", "Polaznici", "Treninzi", "Kontakt"],
+    book: "Zakaži čas",
+    menu: "Meni",
+    openMenu: "Otvori meni",
+    closeMenu: "Zatvori meni",
+    switchLang: "Jezik",
+    copyright: "© 2025 Škola bilijara Pecelj",
+  },
+  en: {
+    school: "Pecelj Pool School",
+    nav: ["Home", "About us", "Program", "Students", "Training videos", "Contact"],
+    book: "Book a lesson",
+    menu: "Menu",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    switchLang: "Language",
+    copyright: "© 2025 Pecelj Pool School",
+  },
+};
+
+// SR | EN links to the same page in the other language.
+function LangSwitch({ className = "" }) {
+  const lang = useLang();
+  const path = usePath();
+  const t = text[lang];
+  return (
+    <div className={`flex items-center text-xs font-semibold tracking-wide ${className}`} role="group" aria-label={t.switchLang}>
+      {["sr", "en"].map((code, i) => (
+        <span key={code} className="flex items-center">
+          {i > 0 && <span className="text-zinc-600 px-1">|</span>}
+          {code === lang ? (
+            <span className="text-green-400 px-1 py-1" aria-current="true">{code.toUpperCase()}</span>
+          ) : (
+            <a
+              href={counterpart(path, code)}
+              hrefLang={code === "sr" ? "sr-Latn" : "en"}
+              lang={code === "sr" ? "sr-Latn" : "en"}
+              className="text-zinc-400 hover:text-green-400 transition-colors px-1 py-1"
+            >
+              {code.toUpperCase()}
+            </a>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 // On subpages `base` is "/", so section links point back to the home page.
 export default function Header({ base = "" }) {
+  const t = text[useLang()];
+  const navLinks = navHrefs.map((href, i) => ({ href, label: t.nav[i] }));
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#hero");
@@ -38,7 +85,7 @@ export default function Header({ base = "" }) {
       { rootMargin: "-40% 0px -55% 0px" }
     );
     if (base) return;
-    navLinks.forEach(({ href }) => {
+    navHrefs.forEach((href) => {
       const el = document.querySelector(href);
       if (el) observer.observe(el);
     });
@@ -61,11 +108,11 @@ export default function Header({ base = "" }) {
             <a href={`${base}#hero`} onClick={() => setActive("#hero")} className="flex items-center gap-2.5">
               <img
                 src={logoImg}
-                alt="Škola bilijara Pecelj"
+                alt={t.school}
                 className="h-16 w-auto object-contain"
               />
               <span className="text-zinc-100 font-semibold text-base sm:text-lg whitespace-nowrap">
-                Škola bilijara Pecelj
+                {t.school}
               </span>
             </a>
           </div>
@@ -91,17 +138,18 @@ export default function Header({ base = "" }) {
 
           {/* RIGHT — hamburger (mobile) + CTA (desktop) */}
           <div className="flex items-center justify-end gap-3">
+            <LangSwitch />
             <a
               href="#booking"
               className="hidden md:inline-flex px-4 py-2 rounded-lg bg-green-500 hover:bg-green-400 text-black font-semibold text-sm transition-colors whitespace-nowrap"
             >
-              Zakaži čas
+              {t.book}
             </a>
 
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg text-zinc-300 hover:text-green-400 hover:bg-zinc-800/60 transition-all duration-200"
-              aria-label={isOpen ? "Zatvori meni" : "Otvori meni"}
+              aria-label={isOpen ? t.closeMenu : t.openMenu}
             >
               {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -127,11 +175,11 @@ export default function Header({ base = "" }) {
           }`}
         >
           <div className="flex items-center justify-between px-5 h-16 border-b border-zinc-800">
-            <span className="text-zinc-200 font-semibold text-sm tracking-wide">Meni</span>
+            <span className="text-zinc-200 font-semibold text-sm tracking-wide">{t.menu}</span>
             <button
               onClick={() => setIsOpen(false)}
               className="flex items-center justify-center w-9 h-9 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-all"
-              aria-label="Zatvori meni"
+              aria-label={t.closeMenu}
             >
               <X size={20} />
             </button>
@@ -159,12 +207,12 @@ export default function Header({ base = "" }) {
               onClick={() => setIsOpen(false)}
               className="mt-3 px-4 py-3 rounded-xl bg-green-500 hover:bg-green-400 text-black font-semibold text-sm transition-colors text-center"
             >
-              Zakaži čas
+              {t.book}
             </a>
           </nav>
 
           <div className="px-5 py-4 border-t border-zinc-800">
-            <p className="text-zinc-600 text-xs text-center">© 2025 Pecelj Billiard School</p>
+            <p className="text-zinc-600 text-xs text-center">{t.copyright}</p>
           </div>
         </div>
       </div>
