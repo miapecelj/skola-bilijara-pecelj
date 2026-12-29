@@ -63,7 +63,7 @@ export const routes = [
     lang: "en",
     title: "Pecelj Pool School | Pool Lessons in Belgrade",
     description:
-      "Pecelj Pool School: more than 30 years of experience. Private and group pool and billiards lessons in Belgrade and Novi Sad, for beginners and advanced players.",
+      "Pecelj Pool School: more than 30 years of experience. Private and group billiards lessons in Belgrade and Novi Sad, for beginners and advanced players.",
     shareDescription:
       "A family tradition and more than 30 years of experience in pool. Private training for all levels in Belgrade and Novi Sad.",
   },
@@ -73,7 +73,7 @@ export const routes = [
     lang: "en",
     title: "Pool Lessons in Belgrade | Pecelj Pool School",
     description:
-      "Pool and billiards lessons in Belgrade for beginners, recreational and competitive players. Private lessons and small-group training with Đorđe Pecelj, head coach of the Serbian national team.",
+      "Billiards lessons in Belgrade for beginners, recreational and competitive players. Private lessons and small-group training with Đorđe Pecelj, head coach of the Serbian national team.",
   },
   {
     path: "/en/pool-lessons-novi-sad",
@@ -81,7 +81,7 @@ export const routes = [
     lang: "en",
     title: "Pool Lessons in Novi Sad | Pecelj Pool School",
     description:
-      "Pool and billiards lessons in Novi Sad for beginners and advanced players. Training by arrangement with Đorđe Pecelj, head coach of the Serbian national team, plus remote game analysis.",
+      "Billiards lessons in Novi Sad for beginners and advanced players. Training by arrangement with Đorđe Pecelj, head coach of the Serbian national team, plus remote game analysis.",
   },
   {
     path: "/en/pool-for-beginners",
@@ -89,7 +89,7 @@ export const routes = [
     lang: "en",
     title: "Pool for Beginners | Pecelj Pool School",
     description:
-      "Learn pool (billiards) from scratch: stance, holding the cue, the bridge, aiming and cue ball control. Pool lessons for beginners in Belgrade and Novi Sad.",
+      "Learn billiards from scratch: stance, holding the cue, the bridge, aiming and cue ball control. Pool lessons for beginners in Belgrade and Novi Sad.",
   },
   {
     path: "/en/faq",

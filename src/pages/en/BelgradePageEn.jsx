@@ -8,7 +8,7 @@ export default function BelgradePageEn() {
     >
       <PageSection title="Who the lessons are for">
         <p>
-          Pecelj Pool School is a pool and billiards school based in Belgrade that welcomes students of all levels. The program
+          Pecelj Pool School is a billiards school based in Belgrade that welcomes students of all levels. The program
           is always adapted to what you already know and what you want to achieve: learning the
           basics, playing better with friends, or preparing for tournaments.
         </p>

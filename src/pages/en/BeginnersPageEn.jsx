@@ -4,7 +4,7 @@ export default function BeginnersPageEn() {
   return (
     <PageLayout
       title="Pool for Beginners"
-      lead="Never played pool or billiards before, or just getting started? Learn the game the right way from your first lesson, with a coach who has more than 30 years of experience."
+      lead="Never played before, or just getting started? Learn pool the right way from your first lesson, with a coach who has more than 30 years of experience."
     >
       <PageSection title="Can I start with no experience?">
         <p>
