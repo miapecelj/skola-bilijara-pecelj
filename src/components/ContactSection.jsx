@@ -4,9 +4,16 @@ export default function ContactSection() {
     const lang = useLang();
     return (
         <section id="contact" className="py-20 bg-zinc-900 border-t border-zinc-800 text-center">
-            <h2 className="text-4xl font-bold text-green-400 mb-6">{lang === "en" ? "Contact" : "Kontakt"}</h2>
+            <h2 className="text-4xl font-bold text-green-400 mb-6">{{ sr: "Kontakt", en: "Contact", ru: "Контакты" }[lang]}</h2>
 
-            {lang === "en" ? (
+            {lang === "ru" ? (
+                <p className="max-w-2xl mx-auto text-zinc-400 mb-10 px-4">
+                    Школа бильярда Пецель находится в <span className="text-white">Белграде</span>, но
+                    тренировки и мастер-классы можно организовать и за его пределами. По всем вопросам
+                    об уроках бильярда, ценах и записи пишите или звоните нам напрямую.{" "}
+                    <span className="text-white">Занятия проходят на английском или сербском языке.</span>
+                </p>
+            ) : lang === "en" ? (
                 <p className="max-w-2xl mx-auto text-zinc-400 mb-10 px-4">
                     Pecelj Pool School is based in <span className="text-white">Belgrade</span>, but
                     training sessions and workshops can also be organized outside Belgrade. For any

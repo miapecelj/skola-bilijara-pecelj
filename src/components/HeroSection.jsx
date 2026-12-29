@@ -12,6 +12,11 @@ const text = {
     tagline: "Family tradition. Passion. Precision. A love for pool.",
     book: "Book a lesson",
   },
+  ru: {
+    title: "Школа бильярда Пецель",
+    tagline: "Семейная традиция. Страсть. Точность. Любовь к бильярду.",
+    book: "Записаться на урок",
+  },
 };
 
 export default function HeroSection() {

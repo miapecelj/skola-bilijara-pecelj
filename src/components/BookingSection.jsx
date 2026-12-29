@@ -1,10 +1,13 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import DatePicker from "react-datepicker";
+import DatePicker, { registerLocale } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { Instagram, Facebook, CheckCircle, AlertCircle } from "lucide-react";
 import { format } from "date-fns";
+import { ru } from "date-fns/locale";
 import { useLang } from "../i18n/lang";
+
+registerLocale("ru", ru);
 
 const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -69,6 +72,35 @@ const text = {
     send: "Send Request",
     follow: "Follow us",
   },
+  ru: {
+    title: "Записаться на урок",
+    intro: "Запишитесь на индивидуальный урок или групповую тренировку по бильярду в Белграде. Уроки для всех уровней, от начинающих до продвинутых игроков. Занятия проходят на английском или сербском языке.",
+    sentTitle: "Заявка отправлена!",
+    sentText: "Мы свяжемся с вами в ближайшее время.",
+    again: "Отправить новую заявку",
+    name: "Имя и фамилия",
+    contact: "Email или телефон",
+    level: "Уровень",
+    levels: ["Выберите уровень...", "Начинающий", "Средний", "Продвинутый"],
+    location: "Город",
+    locations: ["Выберите город...", "Белград", "Нови-Сад", "Онлайн"],
+    date: "Желаемая дата и время",
+    datePlaceholder: "Выберите дату и время...",
+    message: "Дополнительное сообщение (необязательно)",
+    errName: "Введите имя и фамилию.",
+    errContact: "Введите email или телефон.",
+    errDate: "Выберите дату и время.",
+    errSend: "Ошибка при отправке. Попробуйте ещё раз или свяжитесь с нами напрямую.",
+    sending: "Отправка...",
+    send: "Отправить заявку",
+    follow: "Мы в соцсетях",
+  },
+};
+
+// Marks requests from the other language versions, so the reply goes out in the right language.
+const requestMarker = {
+  en: "[Zahtev sa engleske verzije sajta]",
+  ru: "[Zahtev sa ruske verzije sajta – odgovoriti na engleskom ili srpskom]",
 };
 
 const initialForm = {
@@ -121,8 +153,7 @@ export default function BookingSection() {
           nivo:      form.nivo,
           lokacija:  form.lokacija,
           termin:    termin ? format(termin, "dd.MM.yyyy HH:mm") : "—",
-          // Marks requests from the English site, so the reply goes out in English.
-          poruka:    lang === "en" ? `[Zahtev sa engleske verzije sajta]\n${form.poruka}` : form.poruka,
+          poruka:    requestMarker[lang] ? `${requestMarker[lang]}\n${form.poruka}` : form.poruka,
         },
         EMAILJS_PUBLIC_KEY
       );
@@ -255,6 +286,7 @@ export default function BookingSection() {
                   dateFormat="dd.MM.yyyy HH:mm"
                   minDate={now}
                   placeholderText={t.datePlaceholder}
+                  locale={lang === "ru" ? "ru" : undefined}
                   popperPlacement="bottom-start"
                   wrapperClassName="w-full"
                   className={inputClass(!!errors.termin)}

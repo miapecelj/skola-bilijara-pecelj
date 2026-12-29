@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import logoImg from "../images/logo.png";
-import { useLang, usePath, counterpart } from "../i18n/lang";
+import { useLang, usePath, counterpart, languages, htmlLang } from "../i18n/lang";
 
 const navHrefs = ["#hero", "#about", "#program-rada", "#polaznici", "#treninzi", "#contact"];
 
@@ -26,16 +26,26 @@ const text = {
     switchLang: "Language",
     copyright: "© 2025 Pecelj Pool School",
   },
+  ru: {
+    school: "Школа бильярда Пецель",
+    nav: ["Главная", "О нас", "Программа", "Ученики", "Видео тренировок", "Контакты"],
+    book: "Записаться",
+    menu: "Меню",
+    openMenu: "Открыть меню",
+    closeMenu: "Закрыть меню",
+    switchLang: "Язык",
+    copyright: "© 2025 Школа бильярда Пецель",
+  },
 };
 
-// SR | EN links to the same page in the other language.
+// SR | EN | RU links to the same page in another language.
 function LangSwitch({ className = "" }) {
   const lang = useLang();
   const path = usePath();
   const t = text[lang];
   return (
     <div className={`flex items-center text-xs font-semibold tracking-wide ${className}`} role="group" aria-label={t.switchLang}>
-      {["sr", "en"].map((code, i) => (
+      {languages.map((code, i) => (
         <span key={code} className="flex items-center">
           {i > 0 && <span className="text-zinc-600 px-1">|</span>}
           {code === lang ? (
@@ -43,8 +53,8 @@ function LangSwitch({ className = "" }) {
           ) : (
             <a
               href={counterpart(path, code)}
-              hrefLang={code === "sr" ? "sr-Latn" : "en"}
-              lang={code === "sr" ? "sr-Latn" : "en"}
+              hrefLang={htmlLang[code]}
+              lang={htmlLang[code]}
               className="text-zinc-400 hover:text-green-400 transition-colors px-1 py-1"
             >
               {code.toUpperCase()}

@@ -23,11 +23,13 @@ export function TextLink({ href, children }) {
   );
 }
 
+const bookLabel = { sr: "Zakaži čas", en: "Book a lesson", ru: "Записаться на урок" };
+
 export default function PageLayout({ title, lead, children }) {
   const lang = useLang();
   return (
     <div className="min-h-screen bg-zinc-900 text-zinc-100 flex flex-col overflow-x-hidden">
-      <Header base={lang === "en" ? "/en" : "/"} />
+      <Header base={lang === "sr" ? "/" : `/${lang}`} />
       <main>
         <section className="pt-32 pb-14 px-4 bg-zinc-950">
           <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
@@ -37,7 +39,7 @@ export default function PageLayout({ title, lead, children }) {
               href="#booking"
               className="mt-2 px-8 py-3.5 rounded-xl bg-green-500 text-black font-bold text-base tracking-wide shadow-lg shadow-green-900/40 transition-all duration-200 hover:-translate-y-0.5 inline-block"
             >
-              {lang === "en" ? "Book a lesson" : "Zakaži čas"}
+              {bookLabel[lang]}
             </a>
           </div>
         </section>

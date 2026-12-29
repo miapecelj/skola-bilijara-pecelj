@@ -147,8 +147,82 @@ const text = {
             "Member of the winning team at the 2026 Mosconi Cup",
         ],
     },
+    ru: {
+        aboutTitle: "О школе",
+        about1: "Школа основана на семейной традиции и многолетнем опыте в мире бильярда. Основатель школы Джордже Пецель много лет является главным тренером сборной Сербии, с которой добился больших успехов и вернул Сербию на карту Европы и мира. Более трёх десятилетий он активно работает в этом виде спорта: сначала как игрок, а затем как человек, который хочет передать знания и опыт, накопленные за эти годы.",
+        about2: "Бильярд — неотъемлемая часть семьи Пецель. Сыновья Алекса и Никола полюбили бильярд рядом с отцом. Алекса уже прославился на мировом уровне, а Никола идёт тем же путём и добивается заметных результатов на национальном и региональном уровне. Именно сочетание опыта, страсти, современного подхода и понимания этого спорта с разных сторон лежит в основе работы школы и отличает её от других.",
+        about3: "В школе учат правильному подходу и отношению к спорту, дисциплине, основам и технике бильярда, а также философии игры, тактике и психологии. Тренировки подстраиваются под каждого ученика — от новичков до продвинутых игроков.",
+        philosophyTitle: "Философия",
+        philosophy1: "Прежде всего, в школе культивируется идея, что бильярд — это джентльменский вид спорта. К каждому человеку подходят серьёзно, с учётом его склонностей, сильных сторон и ограничений. На этой основе построена система, которая охватывает не только основы и технику, но и уделяет много внимания ментальной и психологической подготовке — методично, шаг за шагом.",
+        philosophy2: "Мы настаиваем на дисциплине и труде, без которых нет больших результатов и успеха. Но мы работаем не только с профессионалами — мы знаем, как приблизить этот спорт к новичкам и, главное, «сэкономить им время». Годы игры без помощи специалиста можно сократить до нескольких месяцев, и даже новичок довольно быстро начинает понимать бильярд и больше получать от него удовольствия.",
+        school: "Школа бильярда Пецель",
+        altDjordjeCoach: "Джордже Пецель, тренер по бильярду в Белграде",
+        altAleksa: "Алекса Пецель, игрок в бильярд",
+        altNikola: "Никола Пецель, игрок в бильярд",
+        altDjordjeFounder: "Джордже Пецель, основатель школы бильярда в Белграде",
+        achievementsTitle: "Достижения",
+        djordjeRole: "Основатель · Тренер · Главный тренер сборной",
+        playerTitle: "Игровая карьера",
+        selectorTitle: "Как главный тренер сборной Сербии",
+        aleksaRole: "Чемпион Европы · Тренер",
+        aleksaTitle: "Достижения",
+        djordjePlayerTrophies: [
+            "Многократный вице-чемпион Сербии",
+            "Многократный победитель международных турниров в регионе",
+            "3-е место в рейтинге Balkan Pool Tour 2019",
+        ],
+        selectorResults: [
+            {
+                athlete: "Алекса Пецель",
+                medals: [
+                    "Чемпионат Европы U19: две бронзы и серебро",
+                    "Чемпионат Европы U23: чемпион Европы",
+                    "Чемпионат Европы (взрослые): бронза"
+                ],
+            },
+            {
+                athlete: "Бояна Шарац",
+                medals: ["Юниорский чемпионат Европы (девушки): серебро"],
+            },
+            {
+                athlete: "Лазар Костич",
+                medals: [
+                    "Чемпионат Европы U17: чемпион",
+                    "Чемпионат Европы U19: серебро",
+                    "Чемпионат Европы U23: бронза"
+                ],
+            },
+            {
+                athlete: "Лука Бугарски",
+                medals: ["Чемпионат Европы U17: две бронзы", "Чемпионат Европы U19: бронза"],
+            },
+            {
+                athlete: "Харис Тртовац",
+                medals: ["Чемпионат Европы U23: бронза"],
+            },
+        ],
+        aleksaTrophies: [
+            "Многократный чемпион страны среди юниоров и взрослых",
+            "Многократный призёр юниорских и взрослых чемпионатов Европы",
+            "Чемпион Европы U23",
+            "Многократно выходил в решающие стадии крупнейших мировых турниров",
+            "Бронза на чемпионате Европы 2026",
+            "US Tour 2026: финал в Аризоне",
+            "US Tour 2026: победа в Финиксе",
+            "US Tour 2026: полуфинал US Open",
+            "Член команды-победителя Reyes Cup 2026",
+            "Член команды-победителя Mosconi Cup 2026",
+        ],
+    },
 };
 
+
+// Names are written in Cyrillic on the Russian page.
+const namesByLang = {
+    sr: { djordje: "Đorđe Pecelj", aleksa: "Aleksa Pecelj", nikola: "Nikola Pecelj" },
+    en: { djordje: "Đorđe Pecelj", aleksa: "Aleksa Pecelj", nikola: "Nikola Pecelj" },
+    ru: { djordje: "Джордже Пецель", aleksa: "Алекса Пецель", nikola: "Никола Пецель" },
+};
 
 /* ── Sub-components ───────────────────────────────────────── */
 
@@ -177,7 +251,9 @@ function TrophyList({ items }) {
 /* ── Main component ───────────────────────────────────────── */
 
 export default function AboutSection() {
-    const t = text[useLang()];
+    const lang = useLang();
+    const t = text[lang];
+    const names = namesByLang[lang];
     return (
         <section id="about" className="bg-zinc-900 py-20 px-4 border-t border-zinc-800">
             <div className="max-w-5xl mx-auto space-y-16">
@@ -200,7 +276,7 @@ export default function AboutSection() {
                                 className="w-full h-full object-cover object-top"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                            <p className="absolute bottom-3 left-3 text-white font-semibold text-sm">Đorđe Pecelj</p>
+                            <p className="absolute bottom-3 left-3 text-white font-semibold text-sm">{names.djordje}</p>
                         </div>
 
                         <p className="text-zinc-300 leading-relaxed text-base mt-5">
@@ -215,7 +291,7 @@ export default function AboutSection() {
                                     className="w-full h-full object-cover object-top"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                                <p className="absolute bottom-3 left-3 text-white font-semibold text-sm">Aleksa Pecelj</p>
+                                <p className="absolute bottom-3 left-3 text-white font-semibold text-sm">{names.aleksa}</p>
                             </div>
                             <div className="relative flex-1 h-85 rounded-xl overflow-hidden">
                                 <img
@@ -224,7 +300,7 @@ export default function AboutSection() {
                                     className="w-full h-full object-cover object-top"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                                <p className="absolute bottom-3 left-3 text-white font-semibold text-sm">Nikola Pecelj</p>
+                                <p className="absolute bottom-3 left-3 text-white font-semibold text-sm">{names.nikola}</p>
                             </div>
                         </div>
                         <p className="text-zinc-300 leading-relaxed text-base mt-4">
@@ -272,7 +348,7 @@ export default function AboutSection() {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/90 to-transparent" />
                                 <div className="absolute bottom-0 left-0 p-4">
-                                    <h3 className="text-lg font-bold text-zinc-100 mb-0.5">Đorđe Pecelj</h3>
+                                    <h3 className="text-lg font-bold text-zinc-100 mb-0.5">{names.djordje}</h3>
                                     <p className="text-green-400 text-sm font-medium">{t.djordjeRole}</p>
                                 </div>
                             </div>
@@ -307,7 +383,7 @@ export default function AboutSection() {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/90 to-transparent" />
                                 <div className="absolute bottom-0 left-0 p-4">
-                                    <h3 className="text-lg font-bold text-zinc-100 mb-0.5">Aleksa Pecelj</h3>
+                                    <h3 className="text-lg font-bold text-zinc-100 mb-0.5">{names.aleksa}</h3>
                                     <p className="text-green-400 text-sm font-medium">{t.aleksaRole}</p>
                                 </div>
                             </div>
