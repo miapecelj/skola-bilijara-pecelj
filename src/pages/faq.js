@@ -36,6 +36,10 @@ export const faq = [
 
 export const faqEn = [
   {
+    q: "Is pool the same as billiards?",
+    a: "Pool is the most popular form of billiards, and many people use the two words for the same game. Our lessons are in pool, the game played on a table with pockets, and the fundamentals you learn apply to every billiards game.",
+  },
+  {
     q: "How much does a pool lesson cost?",
     a: "The price depends on whether it's a private or group lesson and on the number of lessons. Call us at +381 69 2454 527 or send a message through the form and we'll give you an exact price.",
   },
