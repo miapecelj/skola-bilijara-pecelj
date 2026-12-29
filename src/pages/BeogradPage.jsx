@@ -26,7 +26,7 @@ export default function BeogradPage() {
       <PageSection title="Kako izgleda trening">
         <p>
           Treninzi se održavaju individualno ili u manjim grupama, uz stalno praćenje napretka.
-          Kroz časove pool bilijara prolazimo kroz:
+          Kroz časove bilijara prolazimo kroz:
         </p>
         <ul className="list-disc pl-6 space-y-1">
           <li>pravilne osnove: stav, držanje štapa i most</li>

@@ -4,7 +4,7 @@ export default function NoviSadPage() {
   return (
     <PageLayout
       title="Časovi bilijara u Novom Sadu"
-      lead="Treninzi pool bilijara u Novom Sadu sa Đorđem Peceljom, selektorom reprezentacije Srbije, za početnike i napredne igrače."
+      lead="Treninzi bilijara u Novom Sadu sa Đorđem Peceljom, selektorom reprezentacije Srbije, za početnike i napredne igrače."
     >
       <PageSection title="Treninzi u Novom Sadu">
         <p>
