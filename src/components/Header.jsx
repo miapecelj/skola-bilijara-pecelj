@@ -39,6 +39,8 @@ const text = {
 };
 
 // SR | EN | RU links to the same page in another language.
+// Shown in the header bar on wide screens; on phones and tablets it lives in the menu drawer (MobileLangSwitch),
+// because the bar has no room for it next to the logo and the school name.
 function LangSwitch({ className = "" }) {
   const lang = useLang();
   const path = usePath();
@@ -62,6 +64,40 @@ function LangSwitch({ className = "" }) {
           )}
         </span>
       ))}
+    </div>
+  );
+}
+
+function MobileLangSwitch() {
+  const lang = useLang();
+  const path = usePath();
+  const t = text[lang];
+  return (
+    <div className="px-5 py-4 border-b border-zinc-800">
+      <p className="text-zinc-500 text-xs mb-2">{t.switchLang}</p>
+      <div className="grid grid-cols-3 gap-2" role="group" aria-label={t.switchLang}>
+        {languages.map((code) =>
+          code === lang ? (
+            <span
+              key={code}
+              aria-current="true"
+              className="py-2 rounded-lg text-center text-sm font-semibold bg-green-500/15 text-green-400 border border-green-500/25"
+            >
+              {code.toUpperCase()}
+            </span>
+          ) : (
+            <a
+              key={code}
+              href={counterpart(path, code)}
+              hrefLang={htmlLang[code]}
+              lang={htmlLang[code]}
+              className="py-2 rounded-lg text-center text-sm font-semibold text-zinc-300 border border-zinc-800 hover:bg-zinc-800/60 hover:text-zinc-100 transition-colors"
+            >
+              {code.toUpperCase()}
+            </a>
+          )
+        )}
+      </div>
     </div>
   );
 }
@@ -111,7 +147,7 @@ export default function Header({ base = "" }) {
             : "bg-zinc-950/70 backdrop-blur-sm border-b border-transparent"
         }`}
       >
-        <div className="h-16 px-4 sm:px-6 flex items-center justify-between md:grid md:grid-cols-3 md:max-w-7xl md:mx-auto">
+        <div className="h-16 px-4 sm:px-6 flex items-center justify-between xl:grid xl:grid-cols-3 xl:max-w-7xl xl:mx-auto">
 
           {/* LEFT — logo + name */}
           <div className="flex items-center">
@@ -128,7 +164,7 @@ export default function Header({ base = "" }) {
           </div>
 
           {/* CENTER — desktop nav */}
-          <nav className="hidden md:flex items-center justify-center gap-5">
+          <nav className="hidden xl:flex items-center justify-center gap-5">
             {navLinks.map(({ href, label }) => (
               <a
                 key={href}
@@ -148,17 +184,17 @@ export default function Header({ base = "" }) {
 
           {/* RIGHT — hamburger (mobile) + CTA (desktop) */}
           <div className="flex items-center justify-end gap-3">
-            <LangSwitch />
+            <LangSwitch className="hidden xl:flex" />
             <a
               href="#booking"
-              className="hidden md:inline-flex px-4 py-2 rounded-lg bg-green-500 hover:bg-green-400 text-black font-semibold text-sm transition-colors whitespace-nowrap"
+              className="hidden xl:inline-flex px-4 py-2 rounded-lg bg-green-500 hover:bg-green-400 text-black font-semibold text-sm transition-colors whitespace-nowrap"
             >
               {t.book}
             </a>
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg text-zinc-300 hover:text-green-400 hover:bg-zinc-800/60 transition-all duration-200"
+              className="xl:hidden flex items-center justify-center w-10 h-10 rounded-lg text-zinc-300 hover:text-green-400 hover:bg-zinc-800/60 transition-all duration-200"
               aria-label={isOpen ? t.closeMenu : t.openMenu}
             >
               {isOpen ? <X size={22} /> : <Menu size={22} />}
@@ -170,7 +206,7 @@ export default function Header({ base = "" }) {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-[99] md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[99] xl:hidden transition-opacity duration-300 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -194,6 +230,8 @@ export default function Header({ base = "" }) {
               <X size={20} />
             </button>
           </div>
+
+          <MobileLangSwitch />
 
           <nav className="flex flex-col px-3 py-4 gap-1 flex-grow">
             {navLinks.map(({ href, label }, i) => (
