@@ -51,7 +51,12 @@ const aleksaTrophies = [
     "Višestruki osvajač medalja sa Evropskih juniorskih i seniorskih šampionata",
     "Evropski šampion do 23 god.",
     "Više puta u završnicama najvećih svetskih turnira",
-    "1/2 finale US Open-a",
+    "Bronza na Evropskom šampionatu 2026.",
+    "US Tour 2026 - finale u Arizoni",
+    "US Tour 2026 - šampion u Phoenixu",
+    "US Tour 2026 - 1/2 finale US Open-a",
+    "Član pobedničkog tima na Reyes Cup-u 2026.",
+    "Član pobedničkog tima na Mosconi Cup-u 2026.",
 ];
 
 
