@@ -145,7 +145,7 @@ export default function AboutSection() {
                             </div>
                         </div>
                         <p className="text-zinc-300 leading-relaxed text-base mt-4">
-                            U školi se uči pristup, odnos prema sportu, disciplina, osnove i tehnika pool bilijara, ali takođe
+                            U školi se uči pristup, odnos prema sportu, disciplina, osnove i tehnika bilijara, ali takođe
                             i filozofija igre, taktika, psihologija. Bilijar trening je prilagođen svakom polazniku — od bilijara za početnike do naprednih igrača.
                         </p>
                     </div>
