@@ -1,5 +1,5 @@
 import PageLayout, { TextLink } from "./PageLayout";
-import { faq, faqEn } from "./faq";
+import { faq, faqEn, faqRu } from "./faq";
 import { useLang } from "../i18n/lang";
 
 const text = {
@@ -11,12 +11,16 @@ const text = {
     title: "Frequently Asked Questions About Pool Lessons",
     lead: "Answers to the questions our students most often ask before their first lesson.",
   },
+  ru: {
+    title: "Частые вопросы об уроках бильярда",
+    lead: "Ответы на вопросы, которые ученики чаще всего задают перед первым занятием.",
+  },
 };
 
 export default function FaqPage() {
   const lang = useLang();
   const t = text[lang];
-  const items = lang === "en" ? faqEn : faq;
+  const items = { sr: faq, en: faqEn, ru: faqRu }[lang];
   return (
     <PageLayout title={t.title} lead={t.lead}>
       <section className="py-12 px-4 border-t border-zinc-800">
@@ -27,7 +31,13 @@ export default function FaqPage() {
               <p className="text-zinc-300 leading-relaxed">{a}</p>
             </div>
           ))}
-          {lang === "en" ? (
+          {lang === "ru" ? (
+            <p className="text-zinc-400 pt-4">
+              Подробнее: <TextLink href="/ru/uroki-bilyarda-belgrad">уроки бильярда в Белграде</TextLink>,{" "}
+              <TextLink href="/ru/uroki-bilyarda-novi-sad">уроки бильярда в Нови-Саде</TextLink> и{" "}
+              <TextLink href="/ru/bilyard-dlya-nachinayushchih">бильярд для начинающих</TextLink>.
+            </p>
+          ) : lang === "en" ? (
             <p className="text-zinc-400 pt-4">
               More information: <TextLink href="/en/pool-lessons-belgrade">pool lessons in Belgrade</TextLink>,{" "}
               <TextLink href="/en/pool-lessons-novi-sad">pool lessons in Novi Sad</TextLink> and{" "}

@@ -21,6 +21,16 @@ const text = {
     ],
     copyright: "© 2025 Pecelj Pool School",
   },
+  ru: {
+    links: [
+      { href: "/ru", label: "Главная" },
+      { href: "/ru/uroki-bilyarda-belgrad", label: "Уроки бильярда в Белграде" },
+      { href: "/ru/uroki-bilyarda-novi-sad", label: "Уроки бильярда в Нови-Саде" },
+      { href: "/ru/bilyard-dlya-nachinayushchih", label: "Бильярд для начинающих" },
+      { href: "/ru/voprosy", label: "Частые вопросы" },
+    ],
+    copyright: "© 2025 Школа бильярда Пецель",
+  },
 };
 
 export default function SiteFooter() {
